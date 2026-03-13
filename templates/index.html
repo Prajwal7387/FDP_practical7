@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Department Student Records</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">Department Student Records</h2>
+
+    <!-- Add Student Form -->
+    <div class="card p-4 mb-4 shadow-sm">
+
+        <h4>Add Student Record</h4>
+
+        <form action="/add" method="POST" class="row g-3">
+
+            <div class="col-md-5">
+                <input type="text" name="name" class="form-control" placeholder="Student Name" required>
+            </div>
+
+            <div class="col-md-5">
+                <input type="number" name="age" class="form-control" placeholder="Student Age" required>
+            </div>
+
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-success w-100">Add Record</button>
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- Student Records Table -->
+    <div class="card p-4 shadow-sm">
+
+        <h4>Department Records</h4>
+
+        <table class="table table-bordered table-striped mt-3">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Student Name</th>
+                    <th>Age</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            {% for student in students %}
+
+            <tr>
+                <td>{{ student.id }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.age }}</td>
+                <td>
+                    <a href="/delete/{{ student.id }}" 
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Delete this record?')">
+                       Delete
+                    </a>
+                </td>
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
